@@ -25,7 +25,7 @@ A web application to manage fair price (ration) shops. Admins manage shops, stoc
 ## Features
 
 ### Admin Module
-- Secure admin login (BCrypt password hashing)
+- Secure admin login 
 - Add, edit and delete ration items
 - View, edit and delete customers
 - Update shop stock
@@ -165,10 +165,3 @@ Import `postman/SmartFPS.postman_collection.json` into Postman and run the folde
 - Edit-shop screen and admin user management
 - SMS alerts for stock and distribution
 - JWT authentication
-
----
-
-## Author
-
-**Your Name**
-GitHub: [your-username](https://github.com/your-username)
