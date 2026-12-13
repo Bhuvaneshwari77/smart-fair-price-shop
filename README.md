@@ -1,0 +1,1 @@
+# smart-fair-price-shop
