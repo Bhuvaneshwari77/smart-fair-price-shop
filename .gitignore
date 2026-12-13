@@ -1,0 +1,6 @@
+target/
+nbproject/private/
+*.log
+*.zip
+.idea/
+.vscode/

@@ -1,0 +1,38 @@
+/*
+body { background: #f4f7f5; }
+.navbar-brand { font-weight: 700; }
+.hero { background: linear-gradient(135deg, #198754, #146c43); color: #fff; padding: 60px 0; }
+.card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.table-responsive { max-height: 420px; overflow-y: auto; }
+.login-box { max-width: 420px; margin: 60px auto; }
+:root { --brand: #6f42c1; --brand-dark: #59359a; }
+
+.navbar.bg-success, .navbar.bg-dark { background-color: var(--brand-dark) !important; }
+.hero { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); }
+.btn-success {
+  --bs-btn-bg: var(--brand);            --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-border-color: var(--brand-dark);
+}*/
+
+
+body { background: #f4f7f5; }
+.navbar-brand { font-weight: 700; }
+.hero { color: #fff; padding: 60px 0; }
+.card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.table-responsive { max-height: 420px; overflow-y: auto; }
+.login-box { max-width: 420px; margin: 60px auto; }
+
+/* ---------- Colors for each part of the site ---------- */
+body.theme-home     { --brand: #0d9488; --brand-dark: #0f766e; }  
+body.theme-customer { --brand: #1d4ed8; --brand-dark: #1e3a8a; }  
+body.theme-admin    { --brand: #5b21b6	; --brand-dark: #3b0764; }  
+
+/* ---------- Shared rules that use the colors above ---------- */
+.navbar.bg-success, .navbar.bg-dark { background-color: var(--brand-dark) !important; }
+.hero { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); }
+.btn-success {
+  --bs-btn-bg: var(--brand);             --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark);  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-border-color: var(--brand-dark);
+}

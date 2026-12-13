@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<title>Admin Dashboard</title>
+</head>
+<body class="theme-admin">
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <span class="navbar-brand">Admin Dashboard</span>
+    <button class="btn btn-light btn-sm" onclick="logout('admin-login.html')">Logout</button>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <div id="msg"></div>
+
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabItems">Items</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabStock">Stock</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabShops">Shops &amp; Status</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCards">Ration Cards</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCustomers">Customers</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabDist">Distribution</button></li>
+  </ul>
+
+  <div class="tab-content">
+
+    <!-- ITEMS -->
+    <div class="tab-pane fade show active" id="tabItems">
+      <div class="card p-3 mb-3">
+        <h5>Add / Edit Ration Item</h5>
+        <form onsubmit="saveItem(event)" class="row g-2">
+          <input type="hidden" id="itemId">
+          <div class="col-md-4"><input id="itemName" class="form-control" placeholder="Item name" required></div>
+          <div class="col-md-3"><input id="itemUnit" class="form-control" placeholder="Unit (kg / litre)" required></div>
+          <div class="col-md-3"><input id="itemPrice" type="number" step="0.01" min="0" class="form-control" placeholder="Price per unit" required></div>
+          <div class="col-md-2 d-grid"><button class="btn btn-success">Save</button></div>
+        </form>
+      </div>
+      <div class="card p-3"><div class="table-responsive"><table class="table table-sm table-striped">
+        <thead><tr><th>ID</th><th>Name</th><th>Unit</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody id="itemsBody"></tbody></table></div></div>
+    </div>
+
+    <!-- STOCK -->
+    <div class="tab-pane fade" id="tabStock">
+      <div class="card p-3">
+        <h5>Update Stock</h5>
+        <select id="stockShop" class="form-select mb-3" onchange="loadStock()"></select>
+        <div class="table-responsive"><table class="table table-sm">
+          <thead><tr><th>Item</th><th>Current</th><th>New quantity</th><th></th></tr></thead>
+          <tbody id="stockBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- SHOPS -->
+    <div class="tab-pane fade" id="tabShops">
+      <div class="card p-3 mb-3">
+        <h5>Add Shop</h5>
+        <form onsubmit="saveShop(event)" class="row g-2">
+          <div class="col-md-3"><input id="shopCode" class="form-control" placeholder="Shop code (FPS005)" required></div>
+          <div class="col-md-5"><input id="shopName" class="form-control" placeholder="Shop name" required></div>
+          <div class="col-md-4"></div>
+          <div class="col-md-3"><select id="shopDistrict" class="form-select" required></select></div>
+          <div class="col-md-3"><select id="shopTaluk" class="form-select" required></select></div>
+          <div class="col-md-3"><select id="shopArea" class="form-select" required></select></div>
+          <div class="col-md-3 d-grid"><button class="btn btn-success">Add Shop</button></div>
+        </form>
+      </div>
+      <div class="card p-3"><div class="table-responsive"><table class="table table-sm table-striped">
+        <thead><tr><th>Code</th><th>Name</th><th>Area</th><th>Taluk</th><th>District</th><th>Status</th><th>Action</th></tr></thead>
+        <select id="shopFilter" class="form-select mb-2" onchange="renderShops()"><option value="">All districts</option></select>
+        <tbody id="shopsBody"></tbody></table></div></div>
+    </div>
+
+    <!-- RATION CARDS -->
+    <div class="tab-pane fade" id="tabCards">
+      <div class="card p-3 mb-3">
+        <h5>Add Ration Card</h5>
+        <form onsubmit="saveCard(event)" class="row g-2">
+          <div class="col-md-3"><input id="cardNumber" class="form-control" placeholder="Card number" required></div>
+          <div class="col-md-2"><select id="cardType" class="form-select"><option>PHH</option><option>AAY</option><option>NPHH</option></select></div>
+          <div class="col-md-2"><input id="cardMembers" type="number" min="1" class="form-control" placeholder="Members" required></div>
+          <div class="col-md-5"><select id="cardShop" class="form-select" required></select></div>
+          <div class="col-md-10"><input id="cardAddress" class="form-control" placeholder="Address" required></div>
+          <div class="col-md-2 d-grid"><button class="btn btn-success">Add Card</button></div>
+        </form>
+      </div>
+      <div class="card p-3"><div class="table-responsive"><table class="table table-sm table-striped">
+        <thead><tr><th>Card No</th><th>Type</th><th>Members</th><th>Shop</th><th>Address</th></tr></thead>
+        <tbody id="cardsBody"></tbody></table></div></div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div class="tab-pane fade" id="tabCustomers">
+      <div class="card p-3"><div class="table-responsive"><table class="table table-sm table-striped">
+        <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Card No</th><th>Actions</th></tr></thead>
+        <tbody id="customersBody"></tbody></table></div></div>
+    </div>
+
+    <!-- DISTRIBUTION -->
+    <div class="tab-pane fade" id="tabDist">
+      <div class="card p-3 mb-3">
+        <h5>Distribute Ration</h5>
+        <form onsubmit="distribute(event)" class="row g-2">
+          <div class="col-md-3"><select id="distShop" class="form-select" required></select></div>
+          <div class="col-md-3">
+            <div class="input-group">
+              <input id="distCard" class="form-control" placeholder="Card number" required>
+              <button type="button" class="btn btn-outline-secondary" onclick="checkEntitlement()">Check</button>
+            </div>
+          </div>
+          <div class="col-md-3"><select id="distItem" class="form-select" required></select></div>
+          <div class="col-md-2"><input id="distQty" type="number" step="0.01" min="0.01" class="form-control" placeholder="Quantity" required></div>
+          <div class="col-md-1 d-grid"><button class="btn btn-success">Give</button></div>
+        </form>
+        <div id="entBox" class="mt-3"></div>
+      </div>
+      <div class="card p-3">
+        <h5>Distribution History</h5>
+        <div class="row g-2 mb-2">
+          <div class="col-md-4"><input id="histCard" class="form-control" placeholder="Card number (optional)"></div>
+          <div class="col-md-2"><input id="histMonth" type="number" min="1" max="12" class="form-control" placeholder="Month"></div>
+          <div class="col-md-2"><input id="histYear" type="number" class="form-control" placeholder="Year"></div>
+          <div class="col-md-2 d-grid"><button class="btn btn-primary" onclick="loadHistory()">Filter</button></div>
+        </div>
+        <div class="table-responsive"><table class="table table-sm table-striped">
+          <thead><tr><th>Date</th><th>Card</th><th>Shop</th><th>Item</th><th>Quantity</th></tr></thead>
+          <tbody id="histBody"></tbody></table></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>window.LOGIN_PAGE = 'admin-login.html';</script>
+<script src="js/admin.js"></script>
+<script>
+// Fill the district filter directly from the API
+fetch('/api/locations/districts')
+  .then(function (r) { return r.json(); })
+  .then(function (list) {
+    var f = document.getElementById('shopFilter');
+    if (!f || f.options.length > 1) return;   // already filled
+    list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    list.forEach(function (d) { f.add(new Option(d.name, d.name)); });
+  });
+</script>
+</body>
+</html>
