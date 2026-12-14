@@ -2,7 +2,7 @@
 
 A web application to manage fair price (ration) shops. Admins manage shops, stock and distribution. Customers can search for their shop, check entitlement and stock, and view their ration history.
 
-**Live demo:** https://your-app.onrender.com  *(free hosting, the first load may take about a minute)*
+**Live demo:** [https://your-app.onrender.com](https://smart-fair-price-shop.onrender.com/)  
 
 ---
 
